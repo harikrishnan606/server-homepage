@@ -23,13 +23,15 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
+    padding: 2rem 0;
 }
 
 /* Background Animation */
 .background-animation {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -37,6 +39,7 @@ body {
     z-index: 0;
     overflow: hidden;
     filter: blur(100px);
+    pointer-events: none;
 }
 
 .blob {
