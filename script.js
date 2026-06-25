@@ -1,3 +1,35 @@
+// Services Configuration (Edit this JSON to change buttons)
+const servicesConfig = [
+    {
+        id: "btn-hermes-agent",
+        name: "Hermes Agent",
+        port: 8642,
+        icon: "fa-robot",
+        path: ""
+    },
+    {
+        id: "btn-hermes-webui",
+        name: "Hermes Web UI",
+        port: 8787,
+        icon: "fa-window-maximize",
+        path: ""
+    },
+    {
+        id: "btn-librechat",
+        name: "LibreChat",
+        port: 3080,
+        icon: "fa-comments",
+        path: ""
+    },
+    {
+        id: "btn-extra",
+        name: "System Config",
+        port: 9000,
+        icon: "fa-server",
+        path: ""
+    }
+];
+
 function updateDateTime() {
     const now = new Date();
     
@@ -26,19 +58,32 @@ function updateDateTime() {
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
-// Hostname resolution for links
-// This dynamically updates the links to point to the current hostname
-// rather than localhost, which is useful when accessing the VPS remotely.
+// Render services and handle hostname resolution
 document.addEventListener('DOMContentLoaded', () => {
     const currentHost = window.location.hostname || 'localhost';
+    const grid = document.querySelector('.services-grid');
     
-    const links = document.querySelectorAll('.service-card');
-    links.forEach(link => {
-        const url = new URL(link.href);
-        // Replace localhost with the actual hostname of the VPS
-        if(url.hostname === 'localhost') {
-             url.hostname = currentHost;
-             link.href = url.toString();
-        }
-    });
+    if (grid) {
+        grid.innerHTML = ''; // Clear existing content if any
+        
+        servicesConfig.forEach(service => {
+            const url = `http://${currentHost}:${service.port}${service.path}`;
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = "_blank";
+            a.className = "service-card";
+            a.id = service.id;
+            
+            a.innerHTML = `
+                <div class="card-icon"><i class="fa-solid ${service.icon}"></i></div>
+                <div class="card-content">
+                    <h2>${service.name}</h2>
+                    <p>Port ${service.port}</p>
+                </div>
+            `;
+            
+            grid.appendChild(a);
+        });
+    }
 });
