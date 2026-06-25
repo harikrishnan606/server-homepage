@@ -1,0 +1,11 @@
+version: '3'
+services:
+  dashboard:
+    image: caddy:alpine
+    container_name: vps-dashboard
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./:/srv
+      - ./Caddyfile:/etc/caddy/Caddyfile
