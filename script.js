@@ -22,10 +22,17 @@ const servicesConfig = [
         path: ""
     },
     {
-        id: "btn-extra",
-        name: "System Config",
-        port: 9000,
-        icon: "fa-server",
+        id: "btn-vscode-server",
+        name: "VS Code Server",
+        port: 8080,
+        icon: "fa-code",
+        path: ""
+    },
+    {
+        id: "btn-librechat-admin",
+        name: "LibreChat Admin",
+        port: 3000,
+        icon: "fa-user-shield",
         path: ""
     }
 ];
